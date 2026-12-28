@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Važeći cjenik usluga obrta Viteška posla i arhiva prethodnih cjenika iz posljednjih 30 dana.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Cjenik | Viteška posla</title>
+  <style>
+    :root { color-scheme: light; --bg: #fbfaf7; --paper: #fff; --ink: #3f423f; --muted: #646a63; --green: #526d4d; --line: #dddeda; font-family: "Segoe UI", Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.65; }
+    a { color: var(--green); text-underline-offset: .22em; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .container { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    .skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 10; padding: .8rem 1rem; background: var(--green); color: #fff; }
+    .skip-link:focus { top: 1rem; }
+    .site-header { border-bottom: 1px solid var(--line); background: var(--paper); }
+    .header-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    .brand { color: var(--ink); font-size: 1.5rem; font-weight: 400; letter-spacing: .06em; text-decoration: none; }
+    .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.2rem; border: 1px solid #b8c0b1; border-radius: 999px; color: var(--ink); text-decoration: none; }
+    .home-link:hover { background: #edf1e9; }
+    main { min-height: calc(100vh - 220px); padding-block: clamp(2.5rem, 6vw, 5rem); }
+    .eyebrow { margin: 0 0 .8rem; color: var(--green); font-size: .875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 4.7rem); font-weight: 300; line-height: 1.15; letter-spacing: -.045em; }
+    .intro { max-width: 62ch; margin: 1rem 0 2.5rem; color: var(--muted); font-size: 1.1rem; }
+    .tabs { display: flex; gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
+    .tab { display: flex; align-items: center; min-height: 52px; padding: .8rem 1.2rem; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; font-weight: 500; }
+    .tab[aria-selected="true"] { border-color: var(--green); color: var(--green); }
+    .tab:hover { background: #eff2eb; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; line-height: 1.3; letter-spacing: -.025em; }
+    h3 { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+    .section-note { margin: .55rem 0 0; color: var(--muted); }
+    .status { display: inline-flex; align-items: center; min-height: 32px; border: 1px solid #ccd7c5; border-radius: 999px; padding: .15rem .8rem; color: #355130; background: #edf3e8; font-size: .875rem; font-weight: 500; }
+    .status.archive { border-color: var(--line); color: var(--muted); background: #f3f3ef; }
+    .card { min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--paper); }
+    .empty { padding: clamp(2rem, 5vw, 3.5rem); text-align: center; }
+    .empty p { max-width: 55ch; margin: .75rem auto 0; color: var(--muted); }
+    .empty-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #b8c2b0; border-radius: 50%; color: var(--green); margin: 0 auto 1.2rem; }
+    .version-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .65rem 0 1.5rem; color: var(--muted); font-size: .95rem; }
+    .download-links { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.5rem 0 0; }
+    .download-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .6rem 1.15rem; border: 1px solid var(--green); color: var(--green); text-decoration: none; }
+    .download-link:first-child { background: var(--green); color: #fff; }
+    .download-link:hover { filter: brightness(.9); }
+    .table-scroll { overflow-x: auto; margin-block: 1.5rem; }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
+    caption { text-align: left; color: var(--muted); margin-bottom: .65rem; font-size: .9rem; }
+    th, td { padding: 1rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-size: .875rem; font-weight: 600; background: #f4f5f0; }
+    th:first-child, td:first-child { width: 46%; }
+    .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .version-note { margin: 1rem 0 0; color: var(--muted); white-space: pre-line; }
+    .archive-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.5fr); gap: 1.25rem; align-items: start; }
+    .version-list { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+    .version-choice { width: 100%; padding: 1rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; }
+    .version-choice strong { display: block; font-size: 1rem; font-weight: 500; overflow-wrap: anywhere; }
+    .version-choice small { display: block; margin-top: .35rem; font-size: .875rem; color: var(--muted); }
+    .version-choice[aria-pressed="true"] { border-color: var(--green); background: #edf2e8; box-shadow: inset 3px 0 var(--green); }
+    .version-choice:hover { border-color: var(--green); }
+    .contact-note { margin: 2rem 0 0; color: var(--muted); }
+    .site-footer { border-top: 1px solid var(--line); background: #f1f1eb; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.75rem; font-size: .9rem; color: var(--muted); }
+    .footer-inner p { margin: 0; }
+    @media (max-width: 700px) { .archive-layout { grid-template-columns: 1fr; } .version-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); } }
+    @media (max-width: 440px) { .container { width: calc(100% - 2rem); } .header-inner { min-height: 90px; gap: .8rem; flex-wrap: wrap; padding-block: 1rem; } .brand { font-size: 1.3rem; } .home-link { font-size: .9rem; padding-inline: .85rem; } .tab { padding: .7rem .75rem; font-size: .95rem; flex: 1; justify-content: center; } .download-link { flex: 1; } }
+    @media print { .site-header, .tabs, .version-list, .download-links, .site-footer, .contact-note { display: none; } body { background: #fff; color: #000; } .container { width: 100%; } main { padding: 0; } .card { border: 0; padding: 0; } .archive-layout { display: block; } .table-scroll { overflow: visible; } table { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Viteška posla</a>
+      <a class="home-link" href="./index.html">Početna stranica</a>
+    </div>
+  </header>
+  <main class="container" id="sadrzaj">
+    <p class="eyebrow">Poslovne informacije</p>
+    <h1>Cjenik</h1>
+    <p class="intro">Važeći cjenik usluga i prethodne verzije iz posljednjih 30 dana.</p>
+    <nav class="tabs" aria-label="Prikaz cjenika" role="tablist">
+      <a class="tab" id="tab-vazeci" href="#vazeci" role="tab" aria-controls="vazeci" aria-selected="true">Važeći cjenik</a>
+      <a class="tab" id="tab-arhiva" href="#arhiva" role="tab" aria-controls="arhiva" aria-selected="false" tabindex="-1">Arhiva cjenika</a>
+    </nav>
+    <section id="vazeci" role="tabpanel" aria-labelledby="tab-vazeci" tabindex="0">
+      <div class="panel-heading">
+        <div><h2>Važeći cjenik</h2><p class="section-note">Trenutno važeće cijene usluga.</p></div>
+      </div>
+      <div id="current-content" class="card empty">
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+        <h3>Cjenik je u pripremi</h3>
+        <p>Važeći cjenik bit će dostupan na ovoj stranici nakon objave.</p>
+      </div>
+    </section>
+    <section id="arhiva" role="tabpanel" aria-labelledby="tab-arhiva" tabindex="0" hidden>
+      <div class="panel-heading">
+        <div><h2>Arhiva cjenika</h2><p class="section-note">Prethodni cjenici dostupni su 30 dana od njihove zamjene. Odaberite verziju za pregled.</p></div>
+      </div>
+      <div id="archive-empty" class="card empty"><h3>Nema prethodnih cjenika</h3><p>Trenutno nema prethodnih verzija cjenika zamijenjenih u posljednjih 30 dana.</p></div>
+      <div id="archive-layout" class="archive-layout" hidden>
+        <ul id="version-list" class="version-list" aria-label="Prethodne verzije cjenika"></ul>
+        <div id="archive-content" class="card" role="region" aria-label="Odabrani arhivski cjenik" aria-live="polite"></div>
+      </div>
+    </section>
+    <noscript><p>Za prikaz objavljenih cijena i izbor prethodnih verzija potrebno je omogućiti JavaScript u pregledniku.</p></noscript>
+    <p class="contact-note">Za dodatne informacije <a href="./index.html#kontakt">javite mi se</a>.</p>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Viteška posla, vl. Juraj Batelja</p><a href="./index.html#poslovne-informacije">Poslovne informacije</a></div></footer>
+
+  <!-- Add actual versions here. Keep old versions and their dated PDF/CSV files unchanged.
+       See CJENIK.md. Empty data intentionally publishes no invented prices or history. -->
+  <script id="cjenik-data" type="application/json">
+  {
+    "currentFiles": { "pdf": null, "csv": null },
+    "versions": []
+  }
+  </script>
+  <script id="cjenik-logic">
+    const Cjenik = (() => {
+      "use strict";
+      const RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+      const timestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
+      function localFile(path, extension) {
+        if (path == null || path === "") return null;
+        if (typeof path !== "string" || !/^(?:\.\/)?[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9_.-]+)*$/.test(path) ||
+            path.split("/").some(part => part === "..") || !path.toLowerCase().endsWith("." + extension)) {
+          throw new Error("Neispravna lokalna poveznica za " + extension + ".");
+        }
+        return path;
+      }
+      function files(value) {
+        return { pdf: localFile(value && value.pdf, "pdf"), csv: localFile(value && value.csv, "csv") };
+      }
+      function catalog(data, now = new Date()) {
+        if (!data || !Array.isArray(data.versions) || !Number.isFinite(now.getTime())) throw new Error("Neispravni podaci cjenika.");
+        const identifiers = new Set(), starts = new Set();
+        const versions = data.versions.map(version => {
+          if (!version || typeof version.id !== "string" || !/^[a-z0-9][a-z0-9_-]*$/.test(version.id) || identifiers.has(version.id)) throw new Error("Svaka verzija treba jedinstvenu oznaku.");
+          identifiers.add(version.id);
+          const from = Date.parse(version.validFrom);
+          if (typeof version.validFrom !== "string" || !timestampPattern.test(version.validFrom) || !Number.isFinite(from) ||
+              new Date(version.validFrom.slice(0, 19) + "Z").toISOString().slice(0, 19) !== version.validFrom.slice(0, 19) || starts.has(from)) throw new Error("Svaka verzija treba jedinstven početak primjene s vremenskom zonom.");
+          starts.add(from);
+          const downloads = files(version.files);
+          const items = version.items == null ? [] : version.items;
+          if (!Array.isArray(items)) throw new Error("Neispravan popis usluga.");
+          items.forEach(item => {
+            if (!item || typeof item.name !== "string" || !item.name.trim() ||
+                typeof item.price !== "number" || !Number.isFinite(item.price) || item.price < 0 ||
+                typeof item.basePrice !== "number" || !Number.isFinite(item.basePrice) || item.basePrice < 0 ||
+                typeof item.specialSale !== "boolean") throw new Error("Provjerite naziv, cijene i poseban oblik prodaje.");
+          });
+          if (!items.length && !downloads.pdf && !downloads.csv) throw new Error("Verzija treba cijene ili dokument za preuzimanje.");
+          return { ...version, from, files: downloads, items };
+        }).sort((a, b) => a.from - b.from);
+        const active = versions.filter(version => version.from <= now.getTime());
+        const current = active.length ? active[active.length - 1] : null;
+        const archives = active.slice(0, -1).map((version, index) => ({ ...version, replacedAt: active[index + 1].from }))
+          .filter(version => version.replacedAt > now.getTime() - RETENTION_MS).reverse();
+        return { current, archives, currentFiles: files(data.currentFiles) };
+      }
+      return { catalog, RETENTION_MS };
+    })();
+  </script>
+  <script id="cjenik-render">
+    (() => {
+      "use strict";
+      const dataElement = document.getElementById("cjenik-data");
+      const currentContent = document.getElementById("current-content");
+      const archiveContent = document.getElementById("archive-content");
+      const versionList = document.getElementById("version-list");
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const dateFormat = new Intl.DateTimeFormat("hr-HR", { timeZone: "Europe/Zagreb", dateStyle: "medium", timeStyle: "short" });
+      const moneyFormat = new Intl.NumberFormat("hr-HR", { style: "currency", currency: "EUR" });
+      let state, selectedArchive;
+      const date = value => dateFormat.format(new Date(value));
+      function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text != null) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      }
+      function renderVersion(target, version, archived) {
+        target.replaceChildren();
+        target.className = "card";
+        target.append(element("span", archived ? "Prethodna verzija" : "Važeći cjenik", "status" + (archived ? " archive" : "")));
+        const heading = element("h3", version.label || "Cjenik usluga");
+        heading.style.marginTop = "1rem";
+        target.append(heading);
+        const metadata = element("div", null, "version-meta");
+        metadata.append(element("span", "Primjena od: " + date(version.from)));
+        if (archived) metadata.append(element("span", "Zamijenjen: " + date(version.replacedAt)));
+        metadata.append(element("span", "Verzija: " + version.id));
+        target.append(metadata);
+        if (version.items.length) {
+          const scroll = element("div", null, "table-scroll");
+          scroll.tabIndex = 0;
+          scroll.setAttribute("role", "region");
+          scroll.setAttribute("aria-label", "Tablica cijena; na manjem zaslonu pomaknite vodoravno");
+          const table = element("table");
+          table.append(element("caption", "Cijene usluga u eurima"));
+          const head = element("thead"), headings = element("tr");
+          ["Naziv usluge, opseg i jedinica", "Cijena (EUR)", "Poseban oblik prodaje", "Bazna cijena (EUR)"].forEach((label, index) => {
+            const cell = element("th", label, index === 1 || index === 3 ? "amount" : "");
+            cell.scope = "col";
+            headings.append(cell);
+          });
+          head.append(headings);
+          const body = element("tbody");
+          version.items.forEach(item => {
+            const row = element("tr");
+            row.append(element("td", item.name), element("td", moneyFormat.format(item.price), "amount"),
+              element("td", item.specialSale ? "DA" : "NE"), element("td", moneyFormat.format(item.basePrice), "amount"));
+            body.append(row);
+          });
+          table.append(head, body); scroll.append(table); target.append(scroll);
+        }
+        if (version.note) target.append(element("p", version.note, "version-note"));
+        const links = element("div", null, "download-links");
+        ["pdf", "csv"].forEach(format => {
+          const href = (!archived && state.currentFiles[format]) || version.files[format];
+          if (!href) return;
+          const link = element("a", "Preuzmi " + format.toUpperCase(), "download-link");
+          link.href = href; link.download = "";
+          link.setAttribute("aria-label", "Preuzmi " + (archived ? "odabrani arhivski" : "važeći") + " cjenik u " + format.toUpperCase() + " formatu");
+          links.append(link);
+        });
+        if (links.childElementCount) target.append(links);
+      }
+      function showHash() {
+        const hash = window.location.hash;
+        const archiveActive = hash === "#arhiva" || hash.startsWith("#arhiva/");
+        tabs.forEach(tab => {
+          const selected = tab.id === (archiveActive ? "tab-arhiva" : "tab-vazeci");
+          tab.setAttribute("aria-selected", String(selected)); tab.tabIndex = selected ? 0 : -1;
+        });
+        document.getElementById("vazeci").hidden = archiveActive;
+        document.getElementById("arhiva").hidden = !archiveActive;
+        if (!state || !state.archives.length) return;
+        const requested = hash.startsWith("#arhiva/") ? hash.slice("#arhiva/".length) : null;
+        const chosen = state.archives.find(version => version.id === requested) || state.archives[0];
+        if (selectedArchive !== chosen.id) { renderVersion(archiveContent, chosen, true); selectedArchive = chosen.id; }
+        versionList.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.version === chosen.id)));
+      }
+      function refresh() {
+        try {
+          const data = JSON.parse(dataElement.textContent);
+          state = Cjenik.catalog(data);
+          selectedArchive = null;
+          currentContent.removeAttribute("role");
+          if (state.current) renderVersion(currentContent, state.current, false);
+          else {
+            currentContent.className = "card empty";
+            currentContent.replaceChildren(element("h3", "Cjenik je u pripremi"), element("p", "Važeći cjenik bit će dostupan na ovoj stranici nakon objave."));
+          }
+          versionList.replaceChildren();
+          document.getElementById("archive-empty").hidden = !!state.archives.length;
+          document.getElementById("archive-layout").hidden = !state.archives.length;
+          state.archives.forEach(version => {
+            const button = element("button", null, "version-choice");
+            button.type = "button"; button.dataset.version = version.id;
+            button.append(element("strong", version.label || "Cjenik " + version.id), element("small", "Primjena od: " + date(version.from)), element("small", "Zamijenjen: " + date(version.replacedAt)));
+            button.addEventListener("click", () => { window.location.hash = "arhiva/" + version.id; });
+            const item = element("li"); item.append(button); versionList.append(item);
+          });
+          showHash();
+        } catch (error) {
+          currentContent.className = "card empty";
+          currentContent.replaceChildren(element("h3", "Cjenik trenutačno nije dostupan"), element("p", "Za informacije o cijenama javite mi se putem kontakta."));
+          currentContent.setAttribute("role", "alert");
+          document.getElementById("archive-layout").hidden = true;
+          document.getElementById("archive-empty").hidden = false;
+          document.getElementById("archive-empty").replaceChildren(element("h3", "Arhiva trenutačno nije dostupna"), element("p", "Pokušajte ponovno kasnije."));
+          state = null; showHash();
+          console.error(error);
+        }
+      }
+      tabs.forEach((tab, index) => tab.addEventListener("keydown", event => {
+        let next;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") next = (index + 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault(); window.location.hash = tabs[next].getAttribute("href"); tabs[next].focus();
+      }));
+      window.addEventListener("hashchange", showHash);
+      window.addEventListener("pageshow", refresh);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+      refresh();
+      // Keep the 30-day window correct when this page remains open.
+      window.setInterval(refresh, 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
