@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Važeći cjenik usluga obrta Viteška posla i arhiva prethodnih cjenika iz posljednjih 30 dana.">
+  <meta name="description" content="Važeći cjenik usluga obrta Viteška posla i arhiva CSV cjenika iz posljednjih 30 dana.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fbfaf7">
   <title>Cjenik | Viteška posla</title>
@@ -12,10 +12,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.65; }
     a { color: var(--green); text-underline-offset: .22em; }
-    button { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
-    [hidden] { display: none !important; }
     .container { width: min(100% - 3rem, 70rem); margin-inline: auto; }
     .skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 10; padding: .8rem 1rem; background: var(--green); color: #fff; }
     .skip-link:focus { top: 1rem; }
@@ -27,48 +24,23 @@
     main { min-height: calc(100vh - 220px); padding-block: clamp(2.5rem, 6vw, 5rem); }
     .eyebrow { margin: 0 0 .8rem; color: var(--green); font-size: .875rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
     h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 4.7rem); font-weight: 300; line-height: 1.15; letter-spacing: -.045em; }
-    .intro { max-width: 62ch; margin: 1rem 0 2.5rem; color: var(--muted); font-size: 1.1rem; }
-    .tabs { display: flex; gap: .4rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; }
-    .tab { display: flex; align-items: center; min-height: 52px; padding: .8rem 1.2rem; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; font-weight: 500; }
-    .tab[aria-selected="true"] { border-color: var(--green); color: var(--green); }
-    .tab:hover { background: #eff2eb; }
-    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-    h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; line-height: 1.3; letter-spacing: -.025em; }
-    h3 { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
-    .section-note { margin: .55rem 0 0; color: var(--muted); }
-    .status { display: inline-flex; align-items: center; min-height: 32px; border: 1px solid #ccd7c5; border-radius: 999px; padding: .15rem .8rem; color: #355130; background: #edf3e8; font-size: .875rem; font-weight: 500; }
-    .status.archive { border-color: var(--line); color: var(--muted); background: #f3f3ef; }
-    .card { min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--paper); }
-    .empty { padding: clamp(2rem, 5vw, 3.5rem); text-align: center; }
-    .empty p { max-width: 55ch; margin: .75rem auto 0; color: var(--muted); }
-    .empty-icon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid #b8c2b0; border-radius: 50%; color: var(--green); margin: 0 auto 1.2rem; }
-    .version-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .65rem 0 1.5rem; color: var(--muted); font-size: .95rem; }
-    .download-links { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.5rem 0 0; }
-    .download-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .6rem 1.15rem; border: 1px solid var(--green); color: var(--green); text-decoration: none; }
-    .download-link:first-child { background: var(--green); color: #fff; }
-    .download-link:hover { filter: brightness(.9); }
-    .table-scroll { overflow-x: auto; margin-block: 1.5rem; }
-    table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; }
-    caption { text-align: left; color: var(--muted); margin-bottom: .65rem; font-size: .9rem; }
-    th, td { padding: 1rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--muted); font-size: .875rem; font-weight: 600; background: #f4f5f0; }
-    th:first-child, td:first-child { width: 46%; }
-    .amount { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .version-note { margin: 1rem 0 0; color: var(--muted); white-space: pre-line; }
-    .archive-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.5fr); gap: 1.25rem; align-items: start; }
-    .version-list { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
-    .version-choice { width: 100%; padding: 1rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; }
-    .version-choice strong { display: block; font-size: 1rem; font-weight: 500; overflow-wrap: anywhere; }
-    .version-choice small { display: block; margin-top: .35rem; font-size: .875rem; color: var(--muted); }
-    .version-choice[aria-pressed="true"] { border-color: var(--green); background: #edf2e8; box-shadow: inset 3px 0 var(--green); }
-    .version-choice:hover { border-color: var(--green); }
-    .contact-note { margin: 2rem 0 0; color: var(--muted); }
+    .intro { max-width: 82ch; margin: 1rem 0 2.5rem; color: var(--muted); font-size: 1.05rem; }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 400; line-height: 1.3; letter-spacing: -.025em; }
+    h3 { margin: 0 0 .5rem; font-size: 1.05rem; font-weight: 500; }
+    .price-section { padding-block: 1.75rem; scroll-margin-top: 1.5rem; }
+    .price-section + .price-section { border-top: 1px solid var(--line); }
+    .file-list { list-style: none; margin: 0; padding: 0; }
+    .file-list li + li { margin-top: .65rem; }
+    .file-link, .file-placeholder { overflow-wrap: anywhere; }
+    .file-link { display: inline-block; padding-block: .4rem; }
+    .file-placeholder { color: var(--muted); }
+    .archive-group + .archive-group { margin-top: 1.5rem; }
+    .empty-note { margin: 0; color: var(--muted); }
     .site-footer { border-top: 1px solid var(--line); background: #f1f1eb; }
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.75rem; font-size: .9rem; color: var(--muted); }
     .footer-inner p { margin: 0; }
-    @media (max-width: 700px) { .archive-layout { grid-template-columns: 1fr; } .version-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); } }
-    @media (max-width: 440px) { .container { width: calc(100% - 2rem); } .header-inner { min-height: 90px; gap: .8rem; flex-wrap: wrap; padding-block: 1rem; } .brand { font-size: 1.3rem; } .home-link { font-size: .9rem; padding-inline: .85rem; } .tab { padding: .7rem .75rem; font-size: .95rem; flex: 1; justify-content: center; } .download-link { flex: 1; } }
-    @media print { .site-header, .tabs, .version-list, .download-links, .site-footer, .contact-note { display: none; } body { background: #fff; color: #000; } .container { width: 100%; } main { padding: 0; } .card { border: 0; padding: 0; } .archive-layout { display: block; } .table-scroll { overflow: visible; } table { min-width: 0; } }
+    @media (max-width: 440px) { .container { width: calc(100% - 2rem); } .header-inner { min-height: 90px; gap: .8rem; flex-wrap: wrap; padding-block: 1rem; } .brand { font-size: 1.3rem; } .home-link { font-size: .9rem; padding-inline: .85rem; } }
+    @media print { .site-header, .site-footer { display: none; } body { background: #fff; color: #000; } .container { width: 100%; } main { padding: 0; } }
   </style>
 </head>
 <body>
@@ -82,40 +54,30 @@
   <main class="container" id="sadrzaj">
     <p class="eyebrow">Poslovne informacije</p>
     <h1>Cjenik</h1>
-    <p class="intro">Važeći cjenik usluga i prethodne verzije iz posljednjih 30 dana.</p>
-    <nav class="tabs" aria-label="Prikaz cjenika" role="tablist">
-      <a class="tab" id="tab-vazeci" href="#vazeci" role="tab" aria-controls="vazeci" aria-selected="true">Važeći cjenik</a>
-      <a class="tab" id="tab-arhiva" href="#arhiva" role="tab" aria-controls="arhiva" aria-selected="false" tabindex="-1">Arhiva cjenika</a>
-    </nav>
-    <section id="vazeci" role="tabpanel" aria-labelledby="tab-vazeci" tabindex="0">
-      <div class="panel-heading">
-        <div><h2>Važeći cjenik</h2><p class="section-note">Trenutno važeće cijene usluga.</p></div>
-      </div>
-      <div id="current-content" class="card empty">
-        <div class="empty-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+    <p class="intro">Objavljeno prema Pravilniku o načinu objave cjenika proizvoda (NN 132/2026). Datoteke su u .csv formatu (UTF-8, razdjelnik točka zarez), a zamijenjeni cjenik ostaje u arhivi 30 dana.</p>
+    <section class="price-section" id="vazeci" aria-labelledby="vazeci-heading">
+      <h2 id="vazeci-heading">Važeći cjenik</h2>
+      <ul class="file-list" id="current-files">
+        <li><span class="file-placeholder" title="Predložak naziva datoteke; konačni cjenik još nije objavljen">MBO_ZA_SVA_PRODAJNA_MJESTA_USLUGE_BROJPOHRANE_GGGGMMDD_SSMM.csv - Usluge</span></li>
+      </ul>
+    </section>
+    <section class="price-section" id="arhiva" aria-labelledby="arhiva-heading">
+      <h2 id="arhiva-heading">Arhiva zadnjih 30 dana</h2>
+      <div id="archive-files">
+        <div class="archive-group">
+          <h3>xx.xx.2027</h3>
+          <ul class="file-list">
+            <li><span class="file-placeholder" title="Predložak arhivskog zapisa; arhivski cjenik još nije objavljen">MBO_ZA_SVA_PRODAJNA_MJESTA_USLUGE_BROJPOHRANE_GGGGMMDD_SSMM.csv - Usluge</span></li>
+          </ul>
         </div>
-        <h3>Cjenik je u pripremi</h3>
-        <p>Važeći cjenik bit će dostupan na ovoj stranici nakon objave.</p>
       </div>
     </section>
-    <section id="arhiva" role="tabpanel" aria-labelledby="tab-arhiva" tabindex="0" hidden>
-      <div class="panel-heading">
-        <div><h2>Arhiva cjenika</h2><p class="section-note">Prethodni cjenici dostupni su 30 dana od njihove zamjene. Odaberite verziju za pregled.</p></div>
-      </div>
-      <div id="archive-empty" class="card empty"><h3>Nema prethodnih cjenika</h3><p>Trenutno nema prethodnih verzija cjenika zamijenjenih u posljednjih 30 dana.</p></div>
-      <div id="archive-layout" class="archive-layout" hidden>
-        <ul id="version-list" class="version-list" aria-label="Prethodne verzije cjenika"></ul>
-        <div id="archive-content" class="card" role="region" aria-label="Odabrani arhivski cjenik" aria-live="polite"></div>
-      </div>
-    </section>
-    <noscript><p>Za prikaz objavljenih cijena i izbor prethodnih verzija potrebno je omogućiti JavaScript u pregledniku.</p></noscript>
-    <p class="contact-note">Za dodatne informacije <a href="./index.html#kontakt">javite mi se</a>.</p>
+    <noscript><p>Za prikaz poveznica na objavljene cjenike omogućite JavaScript u pregledniku.</p></noscript>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><p>Viteška posla, vl. Juraj Batelja</p><a href="./index.html#poslovne-informacije">Poslovne informacije</a></div></footer>
 
-  <!-- Add actual versions here. Keep old versions and their dated PDF/CSV files unchanged.
-       See CJENIK.md. Empty data intentionally publishes no invented prices or history. -->
+  <!-- Add actual versions here. Keep each replaced CSV under its original filename.
+       See CJENIK.md. The initial visible filenames and date are unlinked templates. -->
   <script id="cjenik-data" type="application/json">
   {
     "currentFiles": { "pdf": null, "csv": null },
@@ -173,128 +135,84 @@
     (() => {
       "use strict";
       const dataElement = document.getElementById("cjenik-data");
-      const currentContent = document.getElementById("current-content");
-      const archiveContent = document.getElementById("archive-content");
-      const versionList = document.getElementById("version-list");
-      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-      const dateFormat = new Intl.DateTimeFormat("hr-HR", { timeZone: "Europe/Zagreb", dateStyle: "medium", timeStyle: "short" });
-      const moneyFormat = new Intl.NumberFormat("hr-HR", { style: "currency", currency: "EUR" });
-      let state, selectedArchive;
-      const date = value => dateFormat.format(new Date(value));
-      function element(tag, text, className) {
-        const node = document.createElement(tag);
-        if (text != null) node.textContent = text;
-        if (className) node.className = className;
-        return node;
+      const currentFiles = document.getElementById("current-files");
+      const archiveFiles = document.getElementById("archive-files");
+      const currentTemplate = currentFiles.cloneNode(true);
+      const archiveTemplate = archiveFiles.cloneNode(true);
+      const templateFilename = "MBO_ZA_SVA_PRODAJNA_MJESTA_USLUGE_BROJPOHRANE_GGGGMMDD_SSMM.csv";
+      const dateFormat = new Intl.DateTimeFormat("hr-HR", { timeZone: "Europe/Zagreb", day: "2-digit", month: "2-digit", year: "numeric" });
+      function dateLabel(value) {
+        const parts = dateFormat.formatToParts(new Date(value));
+        return ["day", "month", "year"].map(type => parts.find(part => part.type === type).value).join(".");
       }
-      function renderVersion(target, version, archived) {
-        target.replaceChildren();
-        target.className = "card";
-        target.append(element("span", archived ? "Prethodna verzija" : "Važeći cjenik", "status" + (archived ? " archive" : "")));
-        const heading = element("h3", version.label || "Cjenik usluga");
-        heading.style.marginTop = "1rem";
-        target.append(heading);
-        const metadata = element("div", null, "version-meta");
-        metadata.append(element("span", "Primjena od: " + date(version.from)));
-        if (archived) metadata.append(element("span", "Zamijenjen: " + date(version.replacedAt)));
-        metadata.append(element("span", "Verzija: " + version.id));
-        target.append(metadata);
-        if (version.items.length) {
-          const scroll = element("div", null, "table-scroll");
-          scroll.tabIndex = 0;
-          scroll.setAttribute("role", "region");
-          scroll.setAttribute("aria-label", "Tablica cijena; na manjem zaslonu pomaknite vodoravno");
-          const table = element("table");
-          table.append(element("caption", "Cijene usluga u eurima"));
-          const head = element("thead"), headings = element("tr");
-          ["Naziv usluge, opseg i jedinica", "Cijena (EUR)", "Poseban oblik prodaje", "Bazna cijena (EUR)"].forEach((label, index) => {
-            const cell = element("th", label, index === 1 || index === 3 ? "amount" : "");
-            cell.scope = "col";
-            headings.append(cell);
-          });
-          head.append(headings);
-          const body = element("tbody");
-          version.items.forEach(item => {
-            const row = element("tr");
-            row.append(element("td", item.name), element("td", moneyFormat.format(item.price), "amount"),
-              element("td", item.specialSale ? "DA" : "NE"), element("td", moneyFormat.format(item.basePrice), "amount"));
-            body.append(row);
-          });
-          table.append(head, body); scroll.append(table); target.append(scroll);
+      function fileRow(version, href) {
+        const row = document.createElement("li");
+        const filename = (version.files.csv || href || templateFilename).split("/").pop();
+        const file = document.createElement(href ? "a" : "span");
+        file.className = href ? "file-link" : "file-placeholder";
+        file.textContent = filename + " - Usluge";
+        if (href) {
+          file.href = href;
+          file.download = filename;
+        } else {
+          file.title = "CSV datoteka još nije dostupna";
         }
-        if (version.note) target.append(element("p", version.note, "version-note"));
-        const links = element("div", null, "download-links");
-        ["pdf", "csv"].forEach(format => {
-          const href = (!archived && state.currentFiles[format]) || version.files[format];
-          if (!href) return;
-          const link = element("a", "Preuzmi " + format.toUpperCase(), "download-link");
-          link.href = href; link.download = "";
-          link.setAttribute("aria-label", "Preuzmi " + (archived ? "odabrani arhivski" : "važeći") + " cjenik u " + format.toUpperCase() + " formatu");
-          links.append(link);
-        });
-        if (links.childElementCount) target.append(links);
+        row.append(file);
+        return row;
       }
-      function showHash() {
-        const hash = window.location.hash;
-        const archiveActive = hash === "#arhiva" || hash.startsWith("#arhiva/");
-        tabs.forEach(tab => {
-          const selected = tab.id === (archiveActive ? "tab-arhiva" : "tab-vazeci");
-          tab.setAttribute("aria-selected", String(selected)); tab.tabIndex = selected ? 0 : -1;
-        });
-        document.getElementById("vazeci").hidden = archiveActive;
-        document.getElementById("arhiva").hidden = !archiveActive;
-        if (!state || !state.archives.length) return;
-        const requested = hash.startsWith("#arhiva/") ? hash.slice("#arhiva/".length) : null;
-        const chosen = state.archives.find(version => version.id === requested) || state.archives[0];
-        if (selectedArchive !== chosen.id) { renderVersion(archiveContent, chosen, true); selectedArchive = chosen.id; }
-        versionList.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.version === chosen.id)));
+      function restoreTemplate(target, template) {
+        target.replaceChildren(...Array.from(template.childNodes, node => node.cloneNode(true)));
       }
       function refresh() {
         try {
-          const data = JSON.parse(dataElement.textContent);
-          state = Cjenik.catalog(data);
-          selectedArchive = null;
-          currentContent.removeAttribute("role");
-          if (state.current) renderVersion(currentContent, state.current, false);
-          else {
-            currentContent.className = "card empty";
-            currentContent.replaceChildren(element("h3", "Cjenik je u pripremi"), element("p", "Važeći cjenik bit će dostupan na ovoj stranici nakon objave."));
+          const state = Cjenik.catalog(JSON.parse(dataElement.textContent));
+          if (!state.current && !state.archives.length) {
+            restoreTemplate(currentFiles, currentTemplate);
+            restoreTemplate(archiveFiles, archiveTemplate);
+            return;
           }
-          versionList.replaceChildren();
-          document.getElementById("archive-empty").hidden = !!state.archives.length;
-          document.getElementById("archive-layout").hidden = !state.archives.length;
+          currentFiles.replaceChildren();
+          if (state.current) currentFiles.append(fileRow(state.current, state.currentFiles.csv || state.current.files.csv));
+          else restoreTemplate(currentFiles, currentTemplate);
+          archiveFiles.replaceChildren();
+          const groups = new Map();
           state.archives.forEach(version => {
-            const button = element("button", null, "version-choice");
-            button.type = "button"; button.dataset.version = version.id;
-            button.append(element("strong", version.label || "Cjenik " + version.id), element("small", "Primjena od: " + date(version.from)), element("small", "Zamijenjen: " + date(version.replacedAt)));
-            button.addEventListener("click", () => { window.location.hash = "arhiva/" + version.id; });
-            const item = element("li"); item.append(button); versionList.append(item);
+            const date = dateLabel(version.replacedAt);
+            if (!groups.has(date)) {
+              const group = document.createElement("div");
+              group.className = "archive-group";
+              const heading = document.createElement("h3");
+              heading.textContent = date;
+              const files = document.createElement("ul");
+              files.className = "file-list";
+              group.append(heading, files);
+              archiveFiles.append(group);
+              groups.set(date, files);
+            }
+            groups.get(date).append(fileRow(version, version.files.csv));
           });
-          showHash();
+          if (!state.archives.length) {
+            const empty = document.createElement("p");
+            empty.className = "empty-note";
+            empty.textContent = "Trenutno nema arhiviranih cjenika.";
+            archiveFiles.append(empty);
+          }
         } catch (error) {
-          currentContent.className = "card empty";
-          currentContent.replaceChildren(element("h3", "Cjenik trenutačno nije dostupan"), element("p", "Za informacije o cijenama javite mi se putem kontakta."));
-          currentContent.setAttribute("role", "alert");
-          document.getElementById("archive-layout").hidden = true;
-          document.getElementById("archive-empty").hidden = false;
-          document.getElementById("archive-empty").replaceChildren(element("h3", "Arhiva trenutačno nije dostupna"), element("p", "Pokušajte ponovno kasnije."));
-          state = null; showHash();
+          currentFiles.replaceChildren();
+          const unavailable = document.createElement("li");
+          unavailable.textContent = "Cjenik trenutačno nije dostupan.";
+          currentFiles.append(unavailable);
+          archiveFiles.replaceChildren();
+          const empty = document.createElement("p");
+          empty.className = "empty-note";
+          empty.textContent = "Arhiva trenutačno nije dostupna.";
+          archiveFiles.append(empty);
           console.error(error);
         }
       }
-      tabs.forEach((tab, index) => tab.addEventListener("keydown", event => {
-        let next;
-        if (event.key === "ArrowRight" || event.key === "ArrowLeft") next = (index + 1) % tabs.length;
-        else if (event.key === "Home") next = 0;
-        else if (event.key === "End") next = tabs.length - 1;
-        else return;
-        event.preventDefault(); window.location.hash = tabs[next].getAttribute("href"); tabs[next].focus();
-      }));
-      window.addEventListener("hashchange", showHash);
       window.addEventListener("pageshow", refresh);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
       refresh();
-      // Keep the 30-day window correct when this page remains open.
       window.setInterval(refresh, 60 * 1000);
     })();
   </script>
