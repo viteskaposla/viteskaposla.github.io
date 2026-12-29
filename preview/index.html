@@ -8665,15 +8665,16 @@ input, select, textarea {
     .about-quote p { color: #60705b; font-family: inherit; font-size: clamp(1.1rem, 1.8vw, 1.4rem); font-weight: 300; font-style: normal; line-height: 1.6; }
     .about-quote strong { color: inherit; font-weight: 600; }
     .services { display: grid; }
-    .service-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 1rem; }
+    .service-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 1rem; }
     .service-row:first-child { padding-top: 0; }
     .service-row:last-child { padding-bottom: 0; }
     .service-row + .service-row { border-top: 1px solid var(--line); }
-    .service-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+    .service-row:nth-child(even) { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
     .service-row:nth-child(even) .service-copy { order: 2; }
     .service-row:nth-child(even) .photo-frame { order: 1; justify-self: start; }
-    .service-row .photo-frame { width: min(100%, 20rem); justify-self: end; border-radius: 0; }
+    .service-row .photo-frame { width: min(100%, 24rem); justify-self: end; border-radius: 0; }
     .service-row .photo-frame img { aspect-ratio: 2 / 1; }
+    .service-row .photo-frame img.photo-top { object-position: center top; }
     #sto-nudim .section-heading { margin-bottom: 2rem; }
     .service-copy h3 { margin-bottom: .5rem; font-size: 1.35rem; }
     .service-copy p { max-width: none; }
@@ -8828,7 +8829,7 @@ input, select, textarea {
           </div>
           <figure class="photo-frame">
             <a class="photo-link" href="./images/macevanje.jpg" target="_blank" rel="noopener noreferrer" aria-label="Otvori fotografiju u punoj veličini: Privatni trening mačevanja (nova kartica)" title="Otvori fotografiju u punoj veličini (nova kartica)">
-              <img src="./images/macevanje.jpg" data-placeholder="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22320%22%20viewBox%3D%220%200%20640%20320%22%3E%3Crect%20width%3D%22640%22%20height%3D%22320%22%20rx%3D%2212%22%20fill%3D%22%23f1f0e9%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22608%22%20height%3D%22288%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23d6d8ce%22%20stroke-dasharray%3D%226%208%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a0aa96%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%22287%22%20y%3D%22110%22%20width%3D%2266%22%20height%3D%2250%22%20rx%3D%226%22%2F%3E%3Ccircle%20cx%3D%22304%22%20cy%3D%22125%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22m291%20152%2018-18%2015%2013%2011-11%2014%2016%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22320%22%20y%3D%22200%22%20fill%3D%22%2363715f%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3EFotografija%20stavke%204%3C%2Ftext%3E%3C%2Fsvg%3E" data-placeholder-alt="Mjesto za fotografiju stavke 4" alt="Privatni trening mačevanja" width="640" height="320" loading="lazy" decoding="async">
+              <img class="photo-top" src="./images/macevanje.jpg" data-placeholder="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22320%22%20viewBox%3D%220%200%20640%20320%22%3E%3Crect%20width%3D%22640%22%20height%3D%22320%22%20rx%3D%2212%22%20fill%3D%22%23f1f0e9%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22608%22%20height%3D%22288%22%20rx%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23d6d8ce%22%20stroke-dasharray%3D%226%208%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a0aa96%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%22287%22%20y%3D%22110%22%20width%3D%2266%22%20height%3D%2250%22%20rx%3D%226%22%2F%3E%3Ccircle%20cx%3D%22304%22%20cy%3D%22125%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22m291%20152%2018-18%2015%2013%2011-11%2014%2016%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%22320%22%20y%3D%22200%22%20fill%3D%22%2363715f%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2216%22%20text-anchor%3D%22middle%22%3EFotografija%20stavke%204%3C%2Ftext%3E%3C%2Fsvg%3E" data-placeholder-alt="Mjesto za fotografiju stavke 4" alt="Privatni trening mačevanja" width="640" height="320" loading="lazy" decoding="async">
             </a>
           </figure>
         </article>
