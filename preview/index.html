@@ -8667,6 +8667,7 @@ input, select, textarea {
     .about-quote strong { color: inherit; font-weight: 600; }
     .services { display: grid; }
     .service-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 1rem; }
+    .service-row[hidden] { display: none; }
     .service-row:first-child { padding-top: 0; }
     .service-row:last-child { padding-bottom: 0; }
     .service-row + .service-row { border-top: 1px solid var(--line); }
@@ -8835,7 +8836,7 @@ input, select, textarea {
             </a>
           </figure>
         </article>
-        <article class="service-row">
+        <article class="service-row" hidden>
           <div class="service-copy">
             <h3>Naljepnice</h3>
             <p>Naljepnice inspirirane srednjovjekovnim motivima, koje spajaju povijesni ugođaj i moderni humor, memove s generalnim humorom i stilom autora.</p>
